@@ -1,26 +1,103 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #0a0a0a;
+  --bg-card: #161616;
+  --ink: #fafafa;
+  --ink-soft: #9a9a9a;
+  --line: #262626;
+  --ember: #ff6b00;
+  --ember-deep: #cc4f00;
+  --char: #000000;
+  --gold: #ffb547;
+  --leaf: #4ade80;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-bg: var(--bg);
+  --color-bg-card: var(--bg-card);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-line: var(--line);
+  --color-ember: var(--ember);
+  --color-ember-deep: var(--ember-deep);
+  --color-char: var(--char);
+  --color-gold: var(--gold);
+  --color-leaf: var(--leaf);
+  --font-sans: var(--font-sans);
+  --font-display: var(--font-display);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html, body {
+  background: var(--bg);
+  color: var(--ink);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  text-rendering: optimizeLegibility;
 }
+
+/* iOS Safari: kill the double-tap-zoom delay on every tappable surface.
+   Without this, taps on iOS feel "dead" because Safari waits 300ms to
+   see if the tap is part of a double-tap zoom. */
+a,
+button,
+label,
+summary,
+[role="button"],
+[role="tab"],
+input[type="checkbox"],
+input[type="radio"],
+input[type="submit"],
+input[type="button"] {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  cursor: pointer;
+}
+
+/* Inputs/textareas should still allow text selection gestures */
+input[type="text"],
+input[type="tel"],
+input[type="email"],
+input[type="search"],
+textarea {
+  touch-action: auto;
+  cursor: text;
+}
+
+/* iOS Safari only: any input under 16px causes Safari to zoom in on focus
+   and never zoom back out. Force a 16px floor on iOS regardless of utility class. */
+@supports (-webkit-touch-callout: none) {
+  input:not([type="checkbox"]):not([type="radio"]),
+  textarea,
+  select {
+    font-size: 16px;
+  }
+}
+
+input, textarea {
+  color: var(--ink);
+}
+
+input::placeholder, textarea::placeholder {
+  color: #6b6b6b;
+}
+
+.font-display {
+  font-family: var(--font-display), Georgia, serif;
+  letter-spacing: -0.01em;
+}
+
+/* warm accents on the dark base */
+.bbq-paper {
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(at 15% 0%, rgba(255, 107, 0, 0.12) 0, transparent 55%),
+    radial-gradient(at 100% 100%, rgba(255, 181, 71, 0.06) 0, transparent 50%);
+}
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
